@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShockBot — Interaction Options</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg-deep: #0c0c10;
+    --bg-surface: #16161d;
+    --bg-raised: #1e1e28;
+    --bg-hover: #252530;
+    --border: #2a2a38;
+    --border-bright: #3a3a4d;
+    --text-primary: #e8e6f0;
+    --text-secondary: #9694a8;
+    --text-muted: #5c5a6e;
+    --accent-shock: #fbbf24;
+    --accent-shock-dim: #92711a;
+    --accent-vibrate: #3b82f6;
+    --accent-beep: #22c55e;
+    --accent-danger: #ef4444;
+    --discord-blurple: #5865f2;
+    --discord-green: #57f287;
+    --discord-dark: #2b2d31;
+    --discord-darker: #1e1f22;
+    --discord-darkest: #111214;
+    --discord-text: #dbdee1;
+    --discord-muted: #949ba4;
+    --glow-shock: 0 0 30px rgba(251, 191, 36, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-bright) transparent;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(251,191,36,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 100%, rgba(59,130,246,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 80% 100%, rgba(239,68,68,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    animation: pulse-glow 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(251,191,36,0.3));
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(251,191,36,0.3)); }
+    50% { transform: scale(1.05); filter: drop-shadow(0 0 35px rgba(251,191,36,0.5)); }
+  }
+
+  .hero h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-shock) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero .context-note {
+    display: inline-block;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.4rem 1.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+  }
+
+  /* ---- NAV ---- */
+  .category-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(12,12,16,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .category-nav::-webkit-scrollbar { display: none; }
+
+  .category-nav a {
+    flex-shrink: 0;
+    padding: 0.9rem 1.3rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .category-nav a:hover {
+    color: var(--text-secondary);
+    border-bottom-color: var(--border-bright);
+  }
+  .category-nav a.active {
+    color: var(--accent-shock);
+    border-bottom-color: var(--accent-shock);
+  }
+
+  /* ---- MAIN ---- */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 2rem 6rem;
+  }
+
+  /* ---- SECTIONS ---- */
+  .category-section {
+    margin-bottom: 4rem;
+  }
+
+  .category-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .category-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .category-desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    max-width: 600px;
+  }
+
+  /* ---- OPTION CARDS ---- */
+  .option-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .option-card:hover {
+    border-color: var(--border-bright);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+
+  .option-header {
+    padding: 1.5rem 1.75rem 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .option-number {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .option-meta {
+    flex: 1;
+  }
+
+  .option-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .option-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    background: var(--bg-raised);
+    color: var(--text-muted);
+  }
+  .tag.current { background: rgba(251,191,36,0.12); color: var(--accent-shock); }
+  .tag.spammable { background: rgba(239,68,68,0.1); color: #f87171; }
+  .tag.deliberate { background: rgba(59,130,246,0.1); color: #60a5fa; }
+  .tag.configurable { background: rgba(34,197,94,0.1); color: #4ade80; }
+  .tag.composable { background: rgba(168,85,247,0.1); color: #c084fc; }
+
+  .option-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    padding: 0 1.75rem;
+    margin-top: 0.5rem;
+    line-height: 1.65;
+  }
+
+  /* ---- DISCORD MOCKUPS ---- */
+  .mockup-wrap {
+    padding: 1.25rem 1.75rem 1.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .mockup-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .discord-mock {
+    background: var(--discord-dark);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 0.875rem;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  /* -- message -- */
+  .d-msg {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+  }
+  .d-msg + .d-msg { padding-top: 0.15rem; }
+
+  .d-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .d-avatar.blue { background: var(--discord-blurple); }
+  .d-avatar.orange { background: #e67e22; }
+  .d-avatar.pink { background: #eb459e; }
+  .d-avatar.green { background: #57f287; color: #000; }
+  .d-avatar.bot {
+    background: var(--accent-shock);
+    color: #000;
+    font-size: 0.75rem;
+  }
+  .d-avatar.spacer { visibility: hidden; }
+
+  .d-msg-body { flex: 1; min-width: 0; }
+
+  .d-author {
+    font-weight: 600;
+    color: var(--discord-text);
+    margin-right: 0.4rem;
+  }
+  .d-author.bot-name { color: var(--accent-shock); }
+
+  .d-bot-tag {
+    font-size: 0.6rem;
+    font-weight: 600;
+    background: var(--discord-blurple);
+    color: #fff;
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-left: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .d-time {
+    font-size: 0.7rem;
+    color: var(--discord-muted);
+    margin-left: 0.3rem;
+  }
+
+  .d-text {
+    color: var(--discord-text);
+    margin-top: 0.15rem;
+    line-height: 1.45;
+  }
+  .d-text .mention {
+    background: rgba(88,101,242,0.2);
+    color: #c9cdfb;
+    padding: 0 2px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  /* -- reactions -- */
+  .d-reactions {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.35rem 0 0.15rem;
+    flex-wrap: wrap;
+  }
+
+  .d-reaction {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--discord-darker);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 6px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.82rem;
+    cursor: default;
+    transition: background 0.15s;
+  }
+  .d-reaction:hover { background: var(--bg-hover); }
+  .d-reaction .count {
+    font-size: 0.75rem;
+    color: var(--discord-muted);
+    font-weight: 500;
+  }
+  .d-reaction.active {
+    border-color: rgba(88,101,242,0.4);
+    background: rgba(88,101,242,0.08);
+  }
+  .d-reaction.active .count { color: var(--discord-blurple); }
+
+  /* -- buttons -- */
+  .d-buttons {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    flex-wrap: wrap;
+  }
+
+  .d-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    border: none;
+    cursor: default;
+    font-family: 'Outfit', sans-serif;
+    transition: filter 0.15s;
+  }
+  .d-btn:hover { filter: brightness(1.1); }
+  .d-btn.blurple { background: var(--discord-blurple); color: #fff; }
+  .d-btn.gray { background: #4e5058; color: #fff; }
+  .d-btn.red { background: #da373c; color: #fff; }
+  .d-btn.green { background: #248046; color: #fff; }
+
+  /* -- context menu -- */
+  .d-ctx-menu {
+    background: var(--discord-darkest);
+    border-radius: 6px;
+    padding: 0.4rem;
+    min-width: 200px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .d-ctx-item {
+    padding: 0.45rem 0.6rem;
+    border-radius: 3px;
+    color: var(--discord-text);
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: default;
+  }
+  .d-ctx-item:hover { background: var(--discord-blurple); }
+  .d-ctx-item.has-sub::after { content: '▸'; font-size: 0.7rem; color: var(--discord-muted); }
+  .d-ctx-item:hover.has-sub::after { color: #fff; }
+  .d-ctx-sep {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 0.3rem 0.4rem;
+  }
+  .d-ctx-item.highlight {
+    background: var(--discord-blurple);
+    color: #fff;
+  }
+
+  .ctx-pair {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .ctx-arrow {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    padding-top: 2.5rem;
+    flex-shrink: 0;
+  }
+
+  /* -- modal -- */
+  .d-modal-overlay {
+    background: rgba(0,0,0,0.6);
+    border-radius: 8px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .d-modal {
+    background: var(--discord-dark);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  }
+
+  .d-modal-header {
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .d-modal-header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--discord-text);
+  }
+  .d-modal-close {
+    color: var(--discord-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .d-modal-body { padding: 0 1.25rem 1rem; }
+
+  .d-modal-field {
+    margin-bottom: 1rem;
+  }
+  .d-modal-field label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--discord-muted);
+    margin-bottom: 0.4rem;
+  }
+  .d-modal-field label .required { color: var(--accent-danger); margin-left: 2px; }
+
+  .d-modal-input {
+    width: 100%;
+    background: var(--discord-darkest);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 0.55rem 0.7rem;
+    color: var(--discord-text);
+    font-size: 0.875rem;
+    font-family: 'Outfit', sans-serif;
+    outline: none;
+  }
+  .d-modal-input::placeholder { color: var(--discord-muted); }
+  .d-modal-input:focus { border-color: var(--discord-blurple); }
+
+  .d-modal-footer {
+    padding: 1rem 1.25rem;
+    background: var(--discord-darker);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  /* -- select menus -- */
+  .d-select {
+    background: var(--discord-darkest);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 0.55rem 0.7rem;
+    color: var(--discord-muted);
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: default;
+    min-width: 180px;
+  }
+  .d-select::after { content: '▾'; margin-left: 0.5rem; }
+  .d-select.filled { color: var(--discord-text); }
+
+  /* -- slash command input -- */
+  .d-cmd-input {
+    background: var(--discord-darker);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    color: var(--discord-text);
+    font-size: 0.875rem;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .d-cmd-input .cmd { color: var(--discord-blurple); font-weight: 500; }
+  .d-cmd-input .param { background: rgba(88,101,242,0.15); padding: 0.1rem 0.3rem; border-radius: 3px; }
+
+  /* -- ephemeral -- */
+  .d-ephemeral {
+    border-left: 2px solid var(--discord-blurple);
+    padding-left: 0.75rem;
+    opacity: 0.85;
+  }
+  .d-ephemeral-tag {
+    font-size: 0.68rem;
+    color: var(--discord-muted);
+    font-style: italic;
+    margin-top: 0.25rem;
+  }
+
+  /* -- preset chips -- */
+  .d-presets {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    padding: 0.3rem 0;
+  }
+
+  .d-preset {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--discord-darker);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+    color: var(--discord-text);
+    cursor: default;
+  }
+  .d-preset .preset-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  .d-preset .preset-dot.low { background: var(--accent-beep); }
+  .d-preset .preset-dot.mid { background: var(--accent-shock); }
+  .d-preset .preset-dot.high { background: var(--accent-danger); }
+
+  /* ---- COMPARISON TABLE ---- */
+  .comparison {
+    margin-top: 4rem;
+  }
+
+  .comparison h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+
+  .comparison .subtitle {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    margin-bottom: 2rem;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .compare-table td {
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    vertical-align: middle;
+  }
+
+  .compare-table tr:hover td {
+    background: rgba(255,255,255,0.015);
+  }
+
+  .compare-table .opt-name {
+    color: var(--text-primary);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+  .dot.yes { background: var(--accent-beep); }
+  .dot.no { background: var(--accent-danger); opacity: 0.5; }
+  .dot.partial { background: var(--accent-shock); }
+  .dot-label { margin-left: 0.35rem; }
+
+  .speed-bar {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .speed-bar .pip {
+    width: 6px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--border);
+  }
+  .speed-bar .pip.filled { background: var(--accent-shock); }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero { padding: 4rem 1.5rem 3rem; }
+    .main { padding: 1.5rem 1.25rem 4rem; }
+    .option-header { padding: 1.25rem 1.25rem 0; }
+    .option-desc { padding: 0 1.25rem; }
+    .mockup-wrap { padding: 1rem 1.25rem 1.25rem; }
+    .ctx-pair { flex-direction: column; }
+    .ctx-arrow { transform: rotate(90deg); padding: 0; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-icon">&#9889;</div>
+  <h1>ShockBot Interfaces</h1>
+  <p class="subtitle">All the ways we could let you shock people. Pick your favorites.</p>
+  <span class="context-note">feedback wanted &mdash; what feels right?</span>
+</div>
+
+<!-- NAV -->
+<nav class="category-nav">
+  <a href="#quick">Quick</a>
+  <a href="#intentional">Intentional</a>
+  <a href="#configurable">Configurable</a>
+  <a href="#personalization">Personalization</a>
+  <a href="#hybrid">Hybrid</a>
+  <a href="#compare">Compare</a>
+</nav>
+
+<div class="main">
+
+  <!-- ============ QUICK / SPAMMABLE ============ -->
+  <section class="category-section" id="quick">
+    <div class="category-label">Category A</div>
+    <h2 class="category-title">Quick &amp; Spammable</h2>
+    <p class="category-desc">Low friction, fast to trigger, easy to pile on. Tap and go.</p>
+
+    <!-- 1 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">01</div>
+        <div class="option-meta">
+          <div class="option-title">Reactions</div>
+          <div class="option-tags">
+            <span class="tag current">current</span>
+            <span class="tag spammable">spammable</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        Tap a trigger emoji on someone's message. Each reaction compounds intensity.
+        Double-tap your default emoji for instant shock. Multiple people reacting = stacking.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">What it looks like</div>
+        <div class="discord-mock">
+          <div class="d-msg">
+            <div class="d-avatar pink">C</div>
+            <div class="d-msg-body">
+              <span class="d-author">celene</span><span class="d-time">Today at 3:42 PM</span>
+              <div class="d-text">i think the bot is working perfectly now</div>
+              <div class="d-reactions">
+                <div class="d-reaction active">&#9889; <span class="count">3</span></div>
+                <div class="d-reaction">&#128266; <span class="count">1</span></div>
+                <div class="d-reaction">&#127754; <span class="count">2</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">02</div>
+        <div class="option-meta">
+          <div class="option-title">Persistent Button Panel</div>
+          <div class="option-tags">
+            <span class="tag spammable">spammable</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        A pinned message in a channel with always-visible buttons.
+        Click to shock. Could be one panel per target, or a global panel with a target selector.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">What it looks like</div>
+        <div class="discord-mock">
+          <div class="d-msg">
+            <div class="d-avatar bot">SB</div>
+            <div class="d-msg-body">
+              <span class="d-author bot-name">ShockBot</span><span class="d-bot-tag">bot</span><span class="d-time">Pinned</span>
+              <div class="d-text">Shock panel for <span class="mention">@celene</span></div>
+              <div class="d-buttons">
+                <div class="d-btn red">&#9889; Shock</div>
+                <div class="d-btn blurple">&#127754; Vibrate</div>
+                <div class="d-btn green">&#128266; Beep</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTENTIONAL ============ -->
+  <section class="category-section" id="intentional">
+    <div class="category-label">Category B</div>
+    <h2 class="category-title">Intentional / One-Shot</h2>
+    <p class="category-desc">More deliberate. You choose to shock someone, it&rsquo;s not an impulse tap.</p>
+
+    <!-- 3 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">03</div>
+        <div class="option-meta">
+          <div class="option-title">Message Context Menu</div>
+          <div class="option-tags">
+            <span class="tag deliberate">deliberate</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        Right-click (or long-press) a message &rarr; Apps &rarr; &ldquo;Shock.&rdquo;
+        Message-contextual: the bot knows whose message it was and can compound.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">What it looks like</div>
+        <div class="discord-mock" style="padding: 0.75rem;">
+          <div class="ctx-pair">
+            <div class="d-ctx-menu">
+              <div class="d-ctx-item">Reply</div>
+              <div class="d-ctx-item">Edit Message</div>
+              <div class="d-ctx-item">Add Reaction</div>
+              <div class="d-ctx-sep"></div>
+              <div class="d-ctx-item has-sub highlight">Apps</div>
+            </div>
+            <div class="ctx-arrow">&rarr;</div>
+            <div class="d-ctx-menu">
+              <div class="d-ctx-item highlight">&#9889; Shock</div>
+              <div class="d-ctx-item">&#127754; Vibrate</div>
+              <div class="d-ctx-item">&#128266; Beep</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">04</div>
+        <div class="option-meta">
+          <div class="option-title">User Context Menu</div>
+          <div class="option-tags">
+            <span class="tag deliberate">deliberate</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        Right-click a user &rarr; Apps &rarr; &ldquo;Shock.&rdquo;
+        No message context &mdash; just &ldquo;shock this person.&rdquo; Fires at base intensity.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">What it looks like</div>
+        <div class="discord-mock" style="padding: 0.75rem;">
+          <div class="ctx-pair">
+            <div class="d-ctx-menu">
+              <div class="d-ctx-item">Profile</div>
+              <div class="d-ctx-item">Mention</div>
+              <div class="d-ctx-item">Message</div>
+              <div class="d-ctx-sep"></div>
+              <div class="d-ctx-item has-sub highlight">Apps</div>
+            </div>
+            <div class="ctx-arrow">&rarr;</div>
+            <div class="d-ctx-menu">
+              <div class="d-ctx-item highlight">&#9889; Shock</div>
+              <div class="d-ctx-item">&#127754; Vibrate</div>
+              <div class="d-ctx-item">&#128266; Beep</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">05</div>
+        <div class="option-meta">
+          <div class="option-title">Slash Command</div>
+          <div class="option-tags">
+            <span class="tag deliberate">deliberate</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        <code>/shockbot shock @user</code>. The most explicit and slowest option.
+        Could include optional intensity/duration parameters.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">What it looks like</div>
+        <div class="discord-mock">
+          <div class="d-cmd-input">
+            <span class="cmd">/shockbot shock</span> <span class="param">@celene</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONFIGURABLE ============ -->
+  <section class="category-section" id="configurable">
+    <div class="category-label">Category C</div>
+    <h2 class="category-title">Interactive &amp; Configurable</h2>
+    <p class="category-desc">Choose your intensity, pick your target, fine-tune the shock before it fires.</p>
+
+    <!-- 6 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">06</div>
+        <div class="option-meta">
+          <div class="option-title">Context Menu &rarr; Modal</div>
+          <div class="option-tags">
+            <span class="tag configurable">configurable</span>
+            <span class="tag deliberate">deliberate</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        Right-click a message or user &rarr; &ldquo;Custom Shock&rdquo; &rarr; popup form where
+        you fill in intensity and duration. Most control, most friction.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">What it looks like</div>
+        <div class="discord-mock">
+          <div class="d-modal-overlay">
+            <div class="d-modal">
+              <div class="d-modal-header">
+                <h3>&#9889; Shock @celene</h3>
+                <span class="d-modal-close">&times;</span>
+              </div>
+              <div class="d-modal-body">
+                <div class="d-modal-field">
+                  <label>Intensity <span class="required">*</span></label>
+                  <input class="d-modal-input" type="text" placeholder="1-100" value="25">
+                </div>
+                <div class="d-modal-field">
+                  <label>Duration (seconds)</label>
+                  <input class="d-modal-input" type="text" placeholder="0.3" value="0.3">
+                </div>
+              </div>
+              <div class="d-modal-footer">
+                <div class="d-btn gray">Cancel</div>
+                <div class="d-btn red">&#9889; Shock</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">07</div>
+        <div class="option-meta">
+          <div class="option-title">Button &rarr; Modal</div>
+          <div class="option-tags">
+            <span class="tag configurable">configurable</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        A &ldquo;Custom Shock&rdquo; button on a persistent panel. Clicking it opens a modal
+        where you enter intensity and duration. The panel stays in the channel.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">What it looks like</div>
+        <div class="discord-mock">
+          <div class="d-msg">
+            <div class="d-avatar bot">SB</div>
+            <div class="d-msg-body">
+              <span class="d-author bot-name">ShockBot</span><span class="d-bot-tag">bot</span>
+              <div class="d-text">Shock panel for <span class="mention">@celene</span></div>
+              <div class="d-buttons">
+                <div class="d-btn red">&#9889; Quick Shock</div>
+                <div class="d-btn gray">&#9881; Custom&hellip;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">08</div>
+        <div class="option-meta">
+          <div class="option-title">Panel with Select Menus</div>
+          <div class="option-tags">
+            <span class="tag configurable">configurable</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        A persistent message with dropdown menus: pick a target, pick an intensity, then hit fire.
+        Configurable without typing, but takes a few clicks.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">What it looks like</div>
+        <div class="discord-mock">
+          <div class="d-msg">
+            <div class="d-avatar bot">SB</div>
+            <div class="d-msg-body">
+              <span class="d-author bot-name">ShockBot</span><span class="d-bot-tag">bot</span>
+              <div class="d-text">Shock Control Panel</div>
+              <div style="display: flex; flex-direction: column; gap: 0.4rem; padding: 0.5rem 0;">
+                <div class="d-select filled">&#128100; celene</div>
+                <div class="d-select">Select intensity&hellip;</div>
+              </div>
+              <div class="d-buttons">
+                <div class="d-btn red">&#9889; Fire</div>
+                <div class="d-btn blurple">&#127754; Vibrate</div>
+                <div class="d-btn green">&#128266; Beep</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">09</div>
+        <div class="option-meta">
+          <div class="option-title">Quick + Custom Buttons</div>
+          <div class="option-tags">
+            <span class="tag spammable">spammable</span>
+            <span class="tag configurable">configurable</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        Both on the same panel. &ldquo;Quick Shock&rdquo; fires at your defaults instantly.
+        &ldquo;Custom&hellip;&rdquo; opens a modal. Best of both worlds.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">What it looks like</div>
+        <div class="discord-mock">
+          <div class="d-msg">
+            <div class="d-avatar bot">SB</div>
+            <div class="d-msg-body">
+              <span class="d-author bot-name">ShockBot</span><span class="d-bot-tag">bot</span>
+              <div class="d-text">Shock panel for <span class="mention">@celene</span></div>
+              <div class="d-buttons">
+                <div class="d-btn red">&#9889; Quick</div>
+                <div class="d-btn blurple">&#127754; Quick</div>
+                <div class="d-btn green">&#128266; Quick</div>
+                <div class="d-btn gray">&#9881; Custom&hellip;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PERSONALIZATION ============ -->
+  <section class="category-section" id="personalization">
+    <div class="category-label">Category D</div>
+    <h2 class="category-title">Personalization</h2>
+    <p class="category-desc">Not interfaces on their own &mdash; these layer on top of other options to let shockers customize their experience.</p>
+
+    <!-- 10 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">10</div>
+        <div class="option-meta">
+          <div class="option-title">Per-Shocker Defaults</div>
+          <div class="option-tags">
+            <span class="tag composable">composable</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        Shockers save their own default intensity and duration.
+        &ldquo;Quick Shock&rdquo; buttons, context menus, and reactions all use these defaults.
+        Set once, use everywhere.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">Setting defaults</div>
+        <div class="discord-mock">
+          <div class="d-cmd-input">
+            <span class="cmd">/shockbot default intensity</span> <span class="param">15</span>
+          </div>
+          <div class="d-msg" style="margin-top: 0.25rem;">
+            <div class="d-avatar bot">SB</div>
+            <div class="d-msg-body">
+              <span class="d-author bot-name">ShockBot</span><span class="d-bot-tag">bot</span>
+              <div class="d-text" style="color: var(--discord-muted); font-style: italic;">Default shock intensity set to <strong style="color: var(--discord-text);">15%</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">11</div>
+        <div class="option-meta">
+          <div class="option-title">Named Presets</div>
+          <div class="option-tags">
+            <span class="tag composable">composable</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        Save named configurations: <code>heavy</code> = shock 50% 3s, <code>tickle</code> = vibrate 10% 0.3s.
+        Presets could appear as buttons on a panel or options in a select menu.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">Using presets on a panel</div>
+        <div class="discord-mock">
+          <div class="d-msg">
+            <div class="d-avatar bot">SB</div>
+            <div class="d-msg-body">
+              <span class="d-author bot-name">ShockBot</span><span class="d-bot-tag">bot</span>
+              <div class="d-text">Your presets for <span class="mention">@celene</span></div>
+              <div class="d-presets">
+                <div class="d-preset"><span class="preset-dot low"></span> tickle &middot; vib 10% 0.3s</div>
+                <div class="d-preset"><span class="preset-dot mid"></span> zap &middot; shock 15% 1s</div>
+                <div class="d-preset"><span class="preset-dot high"></span> heavy &middot; shock 50% 3s</div>
+              </div>
+              <div class="d-buttons">
+                <div class="d-btn green">tickle</div>
+                <div class="d-btn blurple">zap</div>
+                <div class="d-btn red">heavy</div>
+                <div class="d-btn gray">&#9881; Custom&hellip;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HYBRID ============ -->
+  <section class="category-section" id="hybrid">
+    <div class="category-label">Category E</div>
+    <h2 class="category-title">Hybrid</h2>
+    <p class="category-desc">Mix and match. These combine approaches for flexibility.</p>
+
+    <!-- 12 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">12</div>
+        <div class="option-meta">
+          <div class="option-title">Context Menu &rarr; Ephemeral Buttons</div>
+          <div class="option-tags">
+            <span class="tag deliberate">deliberate</span>
+            <span class="tag configurable">configurable</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        Right-click &rarr; &ldquo;Shock&rdquo; &rarr; bot sends you a private message with
+        intensity buttons (light / medium / heavy). Only you see it. Middle ground between
+        quick and configurable.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">What it looks like (only you see this)</div>
+        <div class="discord-mock">
+          <div class="d-msg">
+            <div class="d-avatar bot">SB</div>
+            <div class="d-msg-body d-ephemeral">
+              <span class="d-author bot-name">ShockBot</span><span class="d-bot-tag">bot</span>
+              <div class="d-text">Shock <span class="mention">@celene</span> with:</div>
+              <div class="d-buttons">
+                <div class="d-btn green">&#9889; Light (5%)</div>
+                <div class="d-btn blurple">&#9889; Medium (15%)</div>
+                <div class="d-btn red">&#9889; Heavy (30%)</div>
+                <div class="d-btn gray">&#9881; Custom&hellip;</div>
+              </div>
+              <div class="d-ephemeral-tag">Only you can see this</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-number">13</div>
+        <div class="option-meta">
+          <div class="option-title">Reactions + Any of the Above</div>
+          <div class="option-tags">
+            <span class="tag current">current</span>
+            <span class="tag composable">composable</span>
+          </div>
+        </div>
+      </div>
+      <p class="option-desc">
+        Keep the reaction system for quick, spammable, compounding shocks on messages.
+        Layer on any other interface(s) for more deliberate or configurable use cases.
+        Not either/or &mdash; both.
+      </p>
+      <div class="mockup-wrap">
+        <div class="mockup-label">Both systems side by side</div>
+        <div class="discord-mock">
+          <div class="d-msg">
+            <div class="d-avatar pink">C</div>
+            <div class="d-msg-body">
+              <span class="d-author">celene</span><span class="d-time">Today at 3:42 PM</span>
+              <div class="d-text">just pushed a bug to production lol</div>
+              <div class="d-reactions">
+                <div class="d-reaction active">&#9889; <span class="count">5</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="d-msg">
+            <div class="d-avatar bot">SB</div>
+            <div class="d-msg-body">
+              <span class="d-author bot-name">ShockBot</span><span class="d-bot-tag">bot</span><span class="d-time">Pinned</span>
+              <div class="d-text">Shock panel for <span class="mention">@celene</span></div>
+              <div class="d-buttons">
+                <div class="d-btn red">&#9889; Quick</div>
+                <div class="d-btn blurple">&#127754; Quick</div>
+                <div class="d-btn gray">&#9881; Custom&hellip;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARISON ============ -->
+  <section class="comparison" id="compare">
+    <h2>At a Glance</h2>
+    <p class="subtitle">How the options stack up across the dimensions that matter.</p>
+
+    <div class="table-scroll">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Option</th>
+            <th>Speed</th>
+            <th>Spammable</th>
+            <th>Configurable</th>
+            <th>Msg Context</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="opt-name">01</td>
+            <td class="opt-name">Reactions</td>
+            <td>
+              <div class="speed-bar"><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div></div>
+            </td>
+            <td><span class="dot yes"></span><span class="dot-label">Yes</span></td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+            <td><span class="dot yes"></span><span class="dot-label">Yes</span></td>
+          </tr>
+          <tr>
+            <td class="opt-name">02</td>
+            <td class="opt-name">Button Panel</td>
+            <td>
+              <div class="speed-bar"><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div></div>
+            </td>
+            <td><span class="dot yes"></span><span class="dot-label">Yes</span></td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+          </tr>
+          <tr>
+            <td class="opt-name">03</td>
+            <td class="opt-name">Msg Context Menu</td>
+            <td>
+              <div class="speed-bar"><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div><div class="pip"></div></div>
+            </td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+            <td><span class="dot yes"></span><span class="dot-label">Yes</span></td>
+          </tr>
+          <tr>
+            <td class="opt-name">04</td>
+            <td class="opt-name">User Context Menu</td>
+            <td>
+              <div class="speed-bar"><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div><div class="pip"></div></div>
+            </td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+          </tr>
+          <tr>
+            <td class="opt-name">05</td>
+            <td class="opt-name">Slash Command</td>
+            <td>
+              <div class="speed-bar"><div class="pip filled"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+            </td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+            <td><span class="dot partial"></span><span class="dot-label">Params</span></td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+          </tr>
+          <tr>
+            <td class="opt-name">06</td>
+            <td class="opt-name">Context &rarr; Modal</td>
+            <td>
+              <div class="speed-bar"><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+            </td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+            <td><span class="dot yes"></span><span class="dot-label">Full</span></td>
+            <td><span class="dot partial"></span><span class="dot-label">If msg</span></td>
+          </tr>
+          <tr>
+            <td class="opt-name">07</td>
+            <td class="opt-name">Button &rarr; Modal</td>
+            <td>
+              <div class="speed-bar"><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+            </td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+            <td><span class="dot yes"></span><span class="dot-label">Full</span></td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+          </tr>
+          <tr>
+            <td class="opt-name">08</td>
+            <td class="opt-name">Select Menu Panel</td>
+            <td>
+              <div class="speed-bar"><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+            </td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+            <td><span class="dot yes"></span><span class="dot-label">Dropdowns</span></td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+          </tr>
+          <tr>
+            <td class="opt-name">09</td>
+            <td class="opt-name">Quick + Custom</td>
+            <td>
+              <div class="speed-bar"><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div></div>
+            </td>
+            <td><span class="dot yes"></span><span class="dot-label">Quick btn</span></td>
+            <td><span class="dot yes"></span><span class="dot-label">Custom btn</span></td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+          </tr>
+          <tr>
+            <td class="opt-name">12</td>
+            <td class="opt-name">Context &rarr; Ephem. Btns</td>
+            <td>
+              <div class="speed-bar"><div class="pip filled"></div><div class="pip filled"></div><div class="pip filled"></div><div class="pip"></div><div class="pip"></div></div>
+            </td>
+            <td><span class="dot no"></span><span class="dot-label">No</span></td>
+            <td><span class="dot partial"></span><span class="dot-label">Presets</span></td>
+            <td><span class="dot yes"></span><span class="dot-label">Yes</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: 2rem; padding: 1.25rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px;">
+      <div style="font-weight: 700; margin-bottom: 0.5rem; font-size: 0.95rem;">Legend</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.82rem; color: var(--text-secondary);">
+        <span><span class="dot yes"></span><span class="dot-label">Yes</span></span>
+        <span><span class="dot partial"></span><span class="dot-label">Possible / partial</span></span>
+        <span><span class="dot no"></span><span class="dot-label">No</span></span>
+        <span style="margin-left: 1rem;">Options <strong style="color: var(--text-primary);">10</strong>, <strong style="color: var(--text-primary);">11</strong>, <strong style="color: var(--text-primary);">13</strong> are composable layers, not standalone &mdash; they combine with anything above.</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer">
+  ShockBot &middot; feedback doc &middot; all options are combinable
+</div>
+
+<script>
+  // Sticky nav active state
+  const sections = document.querySelectorAll('.category-section, .comparison');
+  const navLinks = document.querySelectorAll('.category-nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
